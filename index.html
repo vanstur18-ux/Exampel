@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#7c3aed">
+<title>Oc1Dv HUB — Photobox</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root{
+  --accent:#7c3aed;
+  --accent2:#a78bfa;
+  --bg:#07070b;
+  --card:#111118;
+  --card2:#171720;
+  --text:#fff;
+  --muted:#92929f;
+  --border:rgba(255,255,255,.09);
+  --shadow:0 25px 70px rgba(0,0,0,.35);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 10% 10%,rgba(124,58,237,.16),transparent 30%),
+    radial-gradient(circle at 90% 80%,rgba(59,130,246,.10),transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+  transition:.3s;
+}
+
+body.light{
+  --bg:#f1f2f6;
+  --card:#fff;
+  --card2:#f7f7fa;
+  --text:#111118;
+  --muted:#666675;
+  --border:rgba(0,0,0,.09);
+  background:
+    radial-gradient(circle at 10% 10%,rgba(124,58,237,.12),transparent 30%),
+    var(--bg);
+}
+
+button{
+  font-family:inherit;
+}
+
+button:active{
+  transform:scale(.97);
+}
+
+/* TOPBAR */
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  height:72px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(7,7,11,.75);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.light .topbar{
+  background:rgba(255,255,255,.75);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-ball{
+  font-size:28px;
+}
+
+.logo-name{
+  font-family:"Space Grotesk";
+  font-weight:700;
+  font-size:17px;
+}
+
+.logo-sub{
+  display:block;
+  color:var(--muted);
+  font-size:8px;
+  letter-spacing:2px;
+  margin-top:2px;
+}
+
+.nav{
+  display:flex;
+  gap:6px;
+}
+
+.nav button,
+.mode{
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  padding:9px 13px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.nav button:hover,
+.nav button.active,
+.mode:hover{
+  color:var(--text);
+  background:var(--card);
+  border-color:var(--border);
+}
+
+.mode{
+  border-color:var(--border);
+  font-size:17px;
+}
+
+/* MAIN */
+
+main{
+  width:min(1200px,92%);
+  margin:auto;
+}
+
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:center;
+  padding:80px 0;
+}
+
+.badge{
+  display:inline-flex;
+  padding:7px 11px;
+  border:1px solid color-mix(in srgb,var(--accent),transparent 50%);
+  border-radius:100px;
+  color:var(--accent2);
+  background:color-mix(in srgb,var(--accent),transparent 90%);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.hero h1{
+  font-family:"Space Grotesk";
+  font-size:clamp(48px,7vw,82px);
+  line-height:.9;
+  letter-spacing:-4px;
+  margin:18px 0;
+}
+
+.hero h1 span{
+  color:var(--accent);
+}
+
+.hero p{
+  color:var(--muted);
+  line-height:1.7;
+  max-width:500px;
+  font-size:14px;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin:25px 0;
+  flex-wrap:wrap;
+}
+
+.primary,
+.secondary{
+  padding:13px 17px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:800;
+  border:1px solid var(--border);
+}
+
+.primary{
+  background:var(--accent);
+  color:white;
+  box-shadow:0 12px 35px color-mix(in srgb,var(--accent),transparent 70%);
+}
+
+.secondary{
+  background:var(--card);
+  color:var(--text);
+}
+
+.stats{
+  display:flex;
+  gap:30px;
+}
+
+.stats b{
+  font-size:18px;
+}
+
+.stats span{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:3px;
+}
+
+/* CAMERA */
+
+.camera-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:13px;
+  box-shadow:var(--shadow);
+}
+
+.camera-head{
+  display:flex;
+  justify-content:space-between;
+  padding:5px 5px 12px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.live{
+  color:#4ade80;
+}
+
+.camera{
+  position:relative;
+  overflow:hidden;
+  height:500px;
+  background:#0d0d13;
+  border-radius:15px;
+}
+
+video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transform:scaleX(-1);
+}
+
+.placeholder{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  background:
+    radial-gradient(circle,rgba(124,58,237,.15),transparent 55%),
+    #0d0d13;
+}
+
+.placeholder span{
+  font-size:48px;
+}
+
+.placeholder b{
+  color:white;
+}
+
+.countdown{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  font-family:"Space Grotesk";
+  font-size:100px;
+  font-weight:800;
+  text-shadow:0 5px 30px #000;
+  z-index:20;
+}
+
+.frame{
+  position:absolute;
+  inset:12px;
+  border:2px solid transparent;
+  border-radius:10px;
+  pointer-events:none;
+  z-index:10;
+}
+
+.frame.ticket{
+  border:2px dashed white;
+}
+
+.frame.polaroid{
+  inset:10px 10px 65px;
+  border:8px solid white;
+  border-bottom-width:48px;
+}
+
+.frame.neon{
+  border:4px solid var(--accent);
+  box-shadow:
+    0 0 20px var(--accent),
+    inset 0 0 20px color-mix(in srgb,var(--accent),transparent 40%);
+}
+
+.frame.comic{
+  border:7px solid white;
+  box-shadow:inset 0 0 0 6px var(--accent);
+}
+
+.watermark{
+  position:absolute;
+  bottom:20px;
+  left:22px;
+  z-index:11;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-shadow:0 2px 8px #000;
+}
+
+.sticker-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:15;
+}
+
+.camera-controls{
+  height:70px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:30px;
+}
+
+.circle-btn{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--card2);
+  color:var(--text);
+  cursor:pointer;
+}
+
+.shutter{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  border:5px solid #888;
+  background:white;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.shutter span{
+  width:39px;
+  height:39px;
+  background:var(--accent);
+  border-radius:50%;
+}
+
+/* PANELS */
+
+.panels{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  padding-bottom:80px;
+}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+
+.title{
+  margin-bottom:18px;
+}
+
+.title span{
+  color:var(--accent2);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.title h2{
+  font-family:"Space Grotesk";
+  font-size:21px;
+  margin-top:4px;
+}
+
+/* THEMES */
+
+.theme-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.theme{
+  border:1px solid var(--border);
+  background:var(--card2);
+  color:var(--text);
+  border-radius:12px;
+  padding:13px 10px;
+  text-align:left;
+  cursor:pointer;
+}
+
+.theme:hover,
+.theme.selected{
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent),transparent 88%);
+}
+
+.theme-icon{
+  font-size:21px;
+  display:block;
+  margin-bottom:10px;
+}
+
+.theme b{
+  display:block;
+  font-size:10px;
+}
+
+.theme small{
+  color:var(--muted);
+  font-size:8px;
+}
+
+/* CLUBS */
+
+.club-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+
+.club{
+  padding:11px 5px;
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--text);
+  cursor:pointer;
+  text-align:center;
+}
+
+.club:hover,
+.club.selected{
+  border-color:var(--accent);
+}
+
+.club-icon{
+  font-size:20px;
+  display:block;
+  margin-bottom:5px;
+}
+
+.club b{
+  font-size:9px;
+  display:block;
+}
+
+.club small{
+  font-size:8px;
+  color:var(--muted);
+}
+
+/* FRAMES */
+
+.frame-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+
+.frame-btn{
+  padding:13px 5px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:var(--card2);
+  color:var(--text);
+  cursor:pointer;
+  font-size:10px;
+}
+
+.frame-btn.active,
+.frame-btn:hover{
+  border-color:var(--accent);
+}
+
+/* STICKERS */
+
+.stickers{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.sticker-btn{
+  width:43px;
+  height:43px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--card2);
+  cursor:pointer;
+  font-size:21px;
+}
+
+.sticker-btn:hover{
+  border-color:var(--accent);
+}
+
+.selected-stickers{
+  min-height:25px;
+  display:flex;
+  gap:7px;
+  margin-top:15px;
+  flex-wrap:wrap;
+}
+
+.selected-stickers span{
+  font-size:23px;
+}
+
+/* FILTER */
+
+.range{
+  margin:17px 0;
+}
+
+.range-top{
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+
+.range-top b{
+  color:var(--text);
+}
+
+input[type=range]{
+  width:100%;
+  accent-color:var(--accent);
+}
+
+/* GALLERY */
+
+.gallery{
+  padding-bottom:100px;
+}
+
+.gallery-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:18px;
+}
+
+.clear{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--muted);
+  border-radius:9px;
+  padding:8px 11px;
+  cursor:pointer;
+}
+
+.photos{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.empty{
+  grid-column:1/-1;
+  padding:60px 20px;
+  border:1px dashed var(--border);
+  border-radius:15px;
+  color:var(--muted);
+  text-align:center;
+}
+
+.photo{
+  position:relative;
+  overflow:hidden;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:#111;
+}
+
+.photo img{
+  width:100%;
+  display:block;
+}
+
+.photo-actions{
+  position:absolute;
+  top:8px;
+  right:8px;
+  display:flex;
+  gap:5px;
+}
+
+.photo-actions button{
+  border:0;
+  background:#000b;
+  color:#fff;
+  padding:7px 9px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  transform:translate(-50%,30px);
+  opacity:0;
+  z-index:999;
+  background:#191922;
+  color:#fff;
+  padding:11px 16px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-size:11px;
+  transition:.25s;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+
+  .hero{
+    grid-template-columns:1fr;
+    gap:35px;
+    padding:50px 0;
+  }
+
+  .hero h1{
+    font-size:58px;
+  }
+
+  .panels{
+    grid-template-columns:1fr;
+  }
+
+  .photos{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:600px){
+
+  .topbar{
+    height:65px;
+    padding:0 15px;
+  }
+
+  .nav{
+    display:none;
+  }
+
+  main{
+    width:94%;
+  }
+
+  .hero{
+    padding:40px 0;
+  }
+
+  .hero h1{
+    font-size:51px;
+    letter-spacing:-3px;
+  }
+
+  .hero p{
+    font-size:12px;
+  }
+
+  .camera{
+    height:440px;
+  }
+
+  .theme-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .club-grid{
+    grid-template-columns:repeat(4,1fr);
+  }
+
+  .frame-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .panel{
+    padding:17px;
+  }
+
+}
+
+/* ANIMATION */
+
+@keyframes pop{
+  0%{transform:scale(.7);opacity:0}
+  100%{transform:scale(1);opacity:1}
+}
+
+.pop{
+  animation:pop .25s ease;
+}
+
+.flash{
+  position:fixed;
+  inset:0;
+  background:white;
+  z-index:9999;
+  pointer-events:none;
+  animation:flash .35s ease;
+}
+
+@keyframes flash{
+  0%{opacity:.9}
+  100%{opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <div class="logo">
+    <div class="logo-ball">⚽</div>
+    <div>
+      <div class="logo-name">Oc1Dv HUB</div>
+      <span class="logo-sub">FOOTBALL PHOTOBOX</span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="active" onclick="scrollToSection('studio')">Studio</button>
+    <button onclick="scrollToSection('themes')">Themes</button>
+    <button onclick="scrollToSection('gallery')">Gallery</button>
+  </nav>
+
+  <button class="mode" id="modeBtn">☾</button>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="studio">
+
+  <div>
+
+    <span class="badge">✦ DIGITAL PHOTO STUDIO</span>
+
+    <h1>
+      YOUR<br>
+      <span>FOOTBALL</span><br>
+      MEMORY.
+    </h1>
+
+    <p>
+      Buat photobox football kamu sendiri.
+      Pilih klub, frame, sticker, filter, lalu ambil foto langsung
+      dari kamera HP.
+    </p>
+
+    <div class="actions">
+      <button class="primary" onclick="startCamera()">
+        📸 Open Camera
+      </button>
+
+      <button class="secondary" onclick="randomTheme()">
+        🎲 Random Theme
+      </button>
+    </div>
+
+    <div class="stats">
+      <div>
+        <b>12+</b>
+        <span>FRAMES</span>
+      </div>
+
+      <div>
+        <b>20+</b>
+        <span>STICKERS</span>
+      </div>
+
+      <div>
+        <b>∞</b>
+        <span>MEMORIES</span>
+      </div>
+    </div>
+
+  </div>
+
+<!-- CAMERA -->
+
+  <div class="camera-card">
+
+    <div class="camera-head">
+      <span>LIVE PREVIEW</span>
+      <span class="live" id="liveStatus">● READY</span>
+    </div>
+
+    <div class="camera">
+
+      <video id="video" autoplay playsinline muted></video>
+
+      <div class="placeholder" id="placeholder">
+        <span>📷</span>
+        <b>Camera Preview</b>
+        <small>Tekan Open Camera</small>
+      </div>
+
+      <div class="countdown" id="countdown"></div>
+
+      <div class="frame" id="frame"></div>
+
+      <div class="watermark" id="watermark">
+        OC1DV • MATCHDAY
+      </div>
+
+      <div class="sticker-layer" id="stickerLayer"></div>
+
+    </div>
+
+    <div class="camera-controls">
+
+      <button class="circle-btn" onclick="flipCamera()">
+        ↔
+      </button>
+
+      <button class="shutter" onclick="takePhoto()">
+        <span></span>
+      </button>
+
+      <button class="circle-btn" onclick="stopCamera()">
+        ■
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PANELS -->
+
+<section class="panels">
+
+<!-- THEMES -->
+
+<div class="panel" id="themes">
+
+  <div class="title">
+    <span>01 / THEMES</span>
+    <h2>Pick Your Vibe</h2>
+  </div>
+
+  <div class="theme-grid">
+
+    <button class="theme selected" data-theme="midnight">
+      <span class="theme-icon">⚽</span>
+      <b>Matchday</b>
+      <small>Midnight Football</small>
+    </button>
+
+    <button class="theme" data-theme="royal">
+      <span class="theme-icon">👑</span>
+      <b>Royal</b>
+      <small>Champions Night</small>
+    </button>
+
+    <button class="theme" data-theme="cute">
+      <span class="theme-icon">🐻</span>
+      <b>Cute FC</b>
+      <small>Soft & Cute</small>
+    </button>
+
+    <button class="theme" data-theme="funny">
+      <span class="theme-icon">😂</span>
+      <b>Funny</b>
+      <small>Chaos Mode</small>
+    </button>
+
+    <button class="theme" data-theme="sunset">
+      <span class="theme-icon">🌅</span>
+      <b>Sunset</b>
+      <small>Stadium Sunset</small>
+    </button>
+
+    <button class="theme" data-theme="neon">
+      <span class="theme-icon">💜</span>
+      <b>Neon League</b>
+      <small>Night Lights</small>
+    </button>
+
+  </div>
+
+</div>
+
+<!-- CLUB -->
+
+<div class="panel">
+
+  <div class="title">
+    <span>02 / CLUBS</span>
+    <h2>Choose Your Club</h2>
+  </div>
+
+  <div class="club-grid">
+
+    <button class="club selected"
+      data-name="OC1DV FC"
+      data-color="#7c3aed">
+
+      <span class="club-icon">⚽</span>
+      <b>OC</b>
+      <small>Oc1Dv FC</small>
+
+    </button>
+
+    <button class="club"
+      data-name="MADRID"
+      data-color="#2563eb">
+
+      <span class="club-icon">👑</span>
+      <b>RM</b>
+      <small>Madrid</small>
+
+    </button>
+
+    <button class="club"
+      data-name="BARCELONA"
+      data-color="#dc2626">
+
+      <span class="club-icon">🔵</span>
+      <b>FCB</b>
+      <small>Barcelona</small>
+
+    </button>
+
+    <button class="club"
+      data-name="LIVERPOOL"
+      data-color="#ef4444">
+
+      <span class="club-icon">🔴</span>
+      <b>LFC</b>
+      <small>Liverpool</small>
+
+    </button>
+
+    <button class="club"
+      data-name="ARSENAL"
+      data-color="#ef4444">
+
+      <span class="club-icon">🔴</span>
+      <b>AFC</b>
+      <small>Arsenal</small>
+
+    </button>
+
+    <button class="club"
+      data-name="BAYERN"
+      data-color="#dc2626">
+
+      <span class="club-icon">🔴</span>
+      <b>FCB</b>
+      <small>Bayern</small>
+
+    </button>
+
+    <button class="club"
+      data-name="CHELSEA"
+      data-color="#2563eb">
+
+      <span class="club-icon">🔵</span>
+      <b>CFC</b>
+      <small>Chelsea</small>
+
+    </button>
+
+    <button class="club"
+      data-name="MAN CITY"
+      data-color="#38bdf8">
+
+      <span class="club-icon">🩵</span>
+      <b>MCI</b>
+      <small>Man City</small>
+
+    </button>
+
+  </div>
+
+</div>
+
+<!-- FRAMES -->
+
+<div class="panel">
+
+  <div class="title">
+    <span>03 / FRAMES</span>
+    <h2>Set The Frame</h2>
+  </div>
+
+  <div class="frame-grid">
+
+    <button class="frame-btn active" data-frame="clean">
+      Clean
+    </button>
+
+    <button class="frame-btn" data-frame="ticket">
+      Match Ticket
+    </button>
+
+    <button class="frame-btn" data-frame="polaroid">
+      Polaroid
+    </button>
+
+    <button class="frame-btn" data-frame="neon">
+      Neon
+    </button>
+
+    <button class="frame-btn" data-frame="comic">
+      Comic
+    </button>
+
+  </div>
+
+</div>
+
+<!-- STICKERS -->
+
+<div class="panel">
+
+  <div class="title">
+    <span>04 / STICKERS</span>
+    <h2>Add Personality</h2>
+  </div>
+
+  <div class="stickers">
+
+    <button class="sticker-btn">⚽</button>
+    <button class="sticker-btn">🏆</button>
+    <button class="sticker-btn">⭐</button>
+    <button class="sticker-btn">🔥</button>
+    <button class="sticker-btn">😂</button>
+    <button class="sticker-btn">🐻</button>
+    <button class="sticker-btn">👑</button>
+    <button class="sticker-btn">💫</button>
+    <button class="sticker-btn">❤️</button>
+    <button class="sticker-btn">🥳</button>
+    <button class="sticker-btn">😎</button>
+    <button class="sticker-btn">🚀</button>
+
+  </div>
+
+  <div class="selected-stickers" id="selectedStickers"></div>
+
+</div>
+
+<!-- FILTER -->
+
+<div class="panel">
+
+  <div class="title">
+    <span>05 / EFFECTS</span>
+    <h2>Fine Tune</h2>
+  </div>
+
+  <div class="range">
+
+    <div class="range-top">
+      <span>Brightness</span>
+      <b id="brightnessValue">100%</b>
+    </div>
+
+    <input
+      type="range"
+      min="50"
+      max="150"
+      value="100"
+      id="brightness">
+
+  </div>
+
+  <div class="range">
+
+    <div class="range-top">
+      <span>Contrast</span>
+      <b id="contrastValue">100%</b>
+    </div>
+
+    <input
+      type="range"
+      min="50"
+      max="150"
+      value="100"
+      id="contrast">
+
+  </div>
+
+  <div class="range">
+
+    <div class="range-top">
+      <span>Saturation</span>
+      <b id="saturationValue">100%</b>
+    </div>
+
+    <input
+      type="range"
+      min="0"
+      max="180"
+      value="100"
+      id="saturation">
+
+  </div>
+
+</div>
+
+<!-- RESET -->
+
+<div class="panel">
+
+  <div class="title">
+    <span>06 / STUDIO</span>
+    <h2>Quick Controls</h2>
+  </div>
+
+  <div class="actions">
+
+    <button class="primary" onclick="takePhoto()">
+      📸 Take Photo
+    </button>
+
+    <button class="secondary" onclick="resetStudio()">
+      ↻ Reset
+    </button>
+
+  </div>
+
+  <p style="color:var(--muted);font-size:11px;line-height:1.6">
+    Semua proses foto dilakukan langsung di browser.
+    Foto yang tersimpan di gallery menggunakan penyimpanan lokal perangkat.
+  </p>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+
+  <div class="gallery-head">
+
+    <div class="title">
+      <span>07 / YOUR SHOTS</span>
+      <h2>Memory Gallery</h2>
+    </div>
+
+    <button class="clear" onclick="clearGallery()">
+      Clear All
+    </button>
+
+  </div>
+
+  <div class="photos" id="photos">
+
+    <div class="empty">
+      📸<br><br>
+      Foto yang kamu ambil akan muncul di sini.
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+let stream = null;
+let facingMode = "user";
+let mirror = true;
+
+const video = document.getElementById("video");
+const placeholder = document.getElementById("placeholder");
+const liveStatus = document.getElementById("liveStatus");
+const frame = document.getElementById("frame");
+const countdown = document.getElementById("countdown");
+
+let photos = JSON.parse(
+  localStorage.getItem("oc1dv_photos") || "[]"
+);
+
+/* TOAST */
+
+function toast(message){
+
+  const box = document.ge
